@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Entri Data Karyawan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/icon-192x192.png" type="image/png">
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistem Entri Data Karyawan</h1>
+            <div class="theme-toggle">
+                <button id="themeToggle" aria-label="Toggle tema">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <div class="form-container">
+                    <h2>Form Data Karyawan</h2>
+                    <form id="employeeForm">
+                        <div class="form-group">
+                            <label for="nik">NIK (16 digit)</label>
+                            <input type="text" id="nik" name="nik" required maxlength="16">
+                            <span class="error-message" id="nikError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" required maxlength="50">
+                            <span class="error-message" id="namaError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telepon">Nomor Telepon</label>
+                            <input type="tel" id="telepon" name="telepon" required>
+                            <span class="error-message" id="teleponError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alamat">Alamat (Longitude & Latitude)</label>
+                            <div class="location-inputs">
+                                <input type="text" id="longitude" name="longitude" placeholder="Longitude">
+                                <input type="text" id="latitude" name="latitude" placeholder="Latitude">
+                            </div>
+                            <button type="button" id="getLocationBtn" class="secondary-btn">Ambil Lokasi</button>
+                            <div id="locationDisplay" class="location-display"></div>
+                            <span class="error-message" id="lokasiError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">Status Keluarga</label>
+                            <select id="status" name="status" required>
+                                <option value="">Pilih Status</option>
+                                <option value="Menikah">Menikah</option>
+                                <option value="Tidak Menikah">Tidak Menikah</option>
+                            </select>
+                            <span class="error-message" id="statusError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pendidikan">Pendidikan Terakhir</label>
+                            <select id="pendidikan" name="pendidikan" required>
+                                <option value="">Pilih Pendidikan</option>
+                                <option value="SD">SD</option>
+                                <option value="SMP">SMP</option>
+                                <option value="SMA/SMK">SMA/SMK</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="S1">S1</option>
+                                <option value="S2">S2</option>
+                                <option value="S3">S3</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                            <span class="error-message" id="pendidikanError"></span>
+                        </div>
+
+                        <div class="form-group hidden" id="lainnyaGroup">
+                            <label for="pendidikanLainnya">Sebutkan Pendidikan Lainnya</label>
+                            <input type="text" id="pendidikanLainnya" name="pendidikanLainnya">
+                            <span class="error-message" id="lainnyaError"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn">Simpan</button>
+                            <button type="reset" class="secondary-btn">Reset</button>
+                            <button type="button" id="deleteAllBtn" class="danger-btn">Hapus Semua Data</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="search-filter">
+                    <input type="text" id="searchInput" placeholder="Cari berdasarkan nama...">
+                    <select id="filterStatus">
+                        <option value="">Semua Status</option>
+                        <option value="Menikah">Menikah</option>
+                        <option value="Tidak Menikah">Tidak Menikah</option>
+                    </select>
+                </div>
+
+                <div class="offline-indicator" id="offlineIndicator">
+                    <p>Anda sedang offline, data tetap aman.</p>
+                </div>
+
+                <div class="data-header">
+                    <h2>Daftar Karyawan</h2>
+                    <span id="employeeCount">0 karyawan</span>
+                </div>
+
+                <div class="employee-list" id="employeeList">
+                    <!-- Employee cards will be dynamically inserted here -->
+                </div>
+            </section>
+        </main>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
